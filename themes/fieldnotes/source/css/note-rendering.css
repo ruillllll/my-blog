@@ -1,0 +1,14 @@
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .3rem;
+}
+
+.prose .katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
+.prose .katex-error {
+  color: #a32626;
+}

@@ -1,5 +1,6 @@
 <%
 const activeSection = is_home() ? 'home' : page.section;
+const noteMath = is_post() && (page.math === true || page.mathjax === true);
 const navigation = [
   { id: 'home', title: '首页', path: '' },
   ...['notes', 'papers', 'research', 'projects', 'about'].map((id) => ({
@@ -16,6 +17,10 @@ const navigation = [
   <title><%= page.title ? page.title + ' · ' + config.title : config.title %></title>
   <meta name="description" content="<%= page.description || config.description %>">
   <link rel="stylesheet" href="<%= url_for('css/style.css') %>">
+  <% if (noteMath) { %>
+    <link rel="stylesheet" href="<%= url_for('vendor/katex/katex.min.css') %>">
+    <link rel="stylesheet" href="<%= url_for('css/note-rendering.css') %>">
+  <% } %>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
