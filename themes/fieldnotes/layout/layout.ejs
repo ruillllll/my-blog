@@ -1,0 +1,50 @@
+<%
+const activeSection = is_home() ? 'home' : page.section;
+const navigation = [
+  { id: 'home', title: '首页', path: '' },
+  ...['notes', 'papers', 'research', 'projects', 'about'].map((id) => ({
+    id,
+    ...blog_section(id)
+  }))
+];
+%>
+<!doctype html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page.title ? page.title + ' · ' + config.title : config.title %></title>
+  <meta name="description" content="<%= page.description || config.description %>">
+  <link rel="stylesheet" href="<%= url_for('css/style.css') %>">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="<%= url_for('/') %>">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><%= config.title %></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <% for (const item of navigation) { %>
+          <a href="<%= url_for(item.path || '/') %>"<% if (activeSection === item.id) { %> aria-current="<%= page.topic || is_post() ? 'true' : 'page' %>"<% } %>><%= item.title %></a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="site-brand" href="<%= url_for('/') %>">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><%= config.title %></span>
+      </a>
+      <span>由 <a href="https://hexo.io/zh-cn/">Hexo</a> 生成</span>
+    </div>
+  </footer>
+</body>
+</html>

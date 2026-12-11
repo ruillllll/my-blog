@@ -1,0 +1,15 @@
+<%
+const section = blog_section(entry.section);
+const topic = blog_topics().find((item) => item.slug === entry.topic);
+const category = topic || section;
+%>
+<article class="post-row">
+  <div class="post-meta">
+    <% if (showCategory && category) { %>
+      <a href="<%= url_for(category.path) %>"><%= category.title %></a>
+    <% } %>
+    <time datetime="<%= date(entry.date, 'YYYY-MM-DD') %>"><%= date(entry.date, 'YYYY-MM-DD') %></time>
+  </div>
+  <<%= heading %>><a href="<%= url_for(entry.path) %>"><%= entry.title %></a></<%= heading %>>
+  <% if (entry.description) { %><p class="post-description"><%= entry.description %></p><% } %>
+</article>

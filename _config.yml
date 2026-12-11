@@ -1,0 +1,18 @@
+title: 我的个人博客
+description: 整理人工智能学习笔记、论文阅读与科研实践，记录从理解一个问题到动手解决它的过程。
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: http://localhost:4000
+permalink: posts/:title/
+
+theme: fieldnotes
+source_dir: source
+public_dir: public
+per_page: 0
+index_generator:
+  per_page: 0
+
+highlight:
+  enable: true
+  line_number: false

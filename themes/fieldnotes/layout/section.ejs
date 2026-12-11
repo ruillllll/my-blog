@@ -1,0 +1,50 @@
+<% const section = blog_section(page.section); %>
+<% const posts = blog_posts(page.section, page.topic); %>
+<% const showTopics = page.section === 'notes' && !page.topic; %>
+<section class="page-heading">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="当前位置">
+      <a href="<%= url_for('/') %>">首页</a>
+      <span aria-hidden="true">/</span>
+      <% if (page.topic && section) { %>
+        <a href="<%= url_for(section.path) %>"><%= section.title %></a>
+        <span aria-hidden="true">/</span>
+      <% } %>
+      <span aria-current="page"><%= page.title %></span>
+    </nav>
+    <h1 class="page-title"><%= page.title %></h1>
+    <% if (page.description) { %>
+      <p class="page-description"><%= page.description %></p>
+    <% } %>
+  </div>
+</section>
+
+<div class="container section-content">
+  <% if (page.content && page.content.trim()) { %>
+    <div class="prose"><%- page.content %></div>
+  <% } %>
+
+  <% if (showTopics) { %>
+    <section aria-labelledby="topics-title">
+      <div class="section-heading">
+        <h2 id="topics-title">学习主题</h2>
+      </div>
+      <div class="topic-grid">
+        <% for (const topic of blog_topics()) { %>
+          <%- partial('partials/topic-card', { topic }) %>
+        <% } %>
+      </div>
+    </section>
+    <h2>全部笔记</h2>
+  <% } %>
+
+  <% if (posts.length) { %>
+    <div class="post-list">
+      <% for (const entry of posts) { %>
+        <%- partial('partials/post-row', { entry, heading: showTopics ? 'h3' : 'h2', showCategory: showTopics }) %>
+      <% } %>
+    </div>
+  <% } else { %>
+    <p class="empty-state"><%= page.section === 'projects' ? '项目整理后会在这里更新。' : '这个栏目暂时没有文章。' %></p>
+  <% } %>
+</div>
